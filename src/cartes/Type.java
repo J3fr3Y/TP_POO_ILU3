@@ -1,4 +1,4 @@
-package MillesBornes;
+package cartes;
 
 public enum Type {
 	FEU("Feu rouge", "Feu Vert", "Prioritaire"),

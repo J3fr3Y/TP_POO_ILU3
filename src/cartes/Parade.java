@@ -1,4 +1,4 @@
-package MillesBornes;
+package cartes;
 
 public class Parade extends Bataille {
 
@@ -7,4 +7,8 @@ public class Parade extends Bataille {
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
+	public String toString() {
+		return getType().getParade();
+	}
 }
