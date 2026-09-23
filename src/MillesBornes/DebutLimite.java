@@ -1,5 +1,5 @@
 package MillesBornes;
 
-public class DebutLimite {
+public class DebutLimite extends Limite{
 
 }
