@@ -1,48 +1,49 @@
 package cartes;
 
 public class JeuDeCartes {
-	private Configuration[] configuration;
+	private Configuration[] configurations;
 	
 
 	private JeuDeCartes() {
-		configuration = new Configuration[19];
+		configurations = new Configuration[19];
 		
 		int i = 0;
 		//Cartes bornes
-		configuration[i++] = new Configuration(new Borne(25),10);
-		configuration[i++] = new Configuration(new Borne(50), 10);
-		configuration[i++] = new Configuration(new Borne(75), 10);
-		configuration[i++] = new Configuration(new Borne(100), 12);
-		configuration[i++] = new Configuration(new Borne(200), 4);
+		configurations[i++] = new Configuration(new Borne(25),10);
+		configurations[i++] = new Configuration(new Borne(50), 10);
+		configurations[i++] = new Configuration(new Borne(75), 10);
+		configurations[i++] = new Configuration(new Borne(100), 12);
+		configurations[i++] = new Configuration(new Borne(200), 4);
 		
 		//Cartes parades
-		configuration[i++] = new Configuration(new Parade(Type.FEU), 14);//feu vert
-		configuration[i++] = new Configuration(new Parade(Type.ESSENCE),6);//bidon d'essence
-		configuration[i++] = new Configuration(new Parade(Type.CREVAISON), 6);//roue de secours
-		configuration[i++] = new Configuration(new Parade(Type.ACCIDENT), 6);//réparation
+		configurations[i++] = new Configuration(new Parade(Type.FEU), 14);//feu vert
+		configurations[i++] = new Configuration(new Parade(Type.ESSENCE),6);//bidon d'essence
+		configurations[i++] = new Configuration(new Parade(Type.CREVAISON), 6);//roue de secours
+		configurations[i++] = new Configuration(new Parade(Type.ACCIDENT), 6);//réparation
 		
 		//carres attaques
-		configuration[i++] = new Configuration(new Attaque(Type.FEU),5);//feu rouge
-		configuration[i++] = new Configuration(new Attaque(Type.ESSENCE),3);//panne d'essence
-		configuration[i++] = new Configuration(new Attaque(Type.CREVAISON),3);//crevaison
-		configuration[i++] = new Configuration(new Attaque(Type.ACCIDENT),3);//accident
+		configurations[i++] = new Configuration(new Attaque(Type.FEU),5);//feu rouge
+		configurations[i++] = new Configuration(new Attaque(Type.ESSENCE),3);//panne d'essence
+		configurations[i++] = new Configuration(new Attaque(Type.CREVAISON),3);//crevaison
+		configurations[i++] = new Configuration(new Attaque(Type.ACCIDENT),3);//accident
 		
 		//cartes bottes
-		configuration[i++] = new Configuration(new Botte(Type.FEU),1);//prioritaire
-		configuration[i++] = new Configuration(new Botte(Type.ESSENCE),1);//citerne
-		configuration[i++] = new Configuration(new Botte(Type.CREVAISON),1);//increvable
-		configuration[i++] = new Configuration(new Botte(Type.ACCIDENT),1);//as du volant
+		configurations[i++] = new Configuration(new Botte(Type.FEU),1);//prioritaire
+		configurations[i++] = new Configuration(new Botte(Type.ESSENCE),1);//citerne
+		configurations[i++] = new Configuration(new Botte(Type.CREVAISON),1);//increvable
+		configurations[i++] = new Configuration(new Botte(Type.ACCIDENT),1);//as du volant
 		
 		//limites
-		configuration[i++] = new Configuration(new DebutLimite(), 4);
-		configuration[i++] = new Configuration(new FinLimite(), 4);
+		configurations[i++] = new Configuration(new DebutLimite(), 4);
+		configurations[i++] = new Configuration(new FinLimite(), 4);
 		
 	}
-
+	
+	//Méthodes
 	public String affichageJeuDeCartes() {
 		//Utilisation de StringBuilder pour faire l'affichage du jeu
 		StringBuilder affichage = new StringBuilder("JEU:\n\n");
-		for(Configuration config: configuration) {
+		for(Configuration config: configurations) {
 			//Format affichage
 			affichage.append(config.getNbExemplaires());
 			affichage.append(" ");
@@ -52,6 +53,23 @@ public class JeuDeCartes {
 		
 	}
 	
+	public Carte [] donnerCartes() {
+		int totalCartes = 0;
+		Carte[] cartesRep = new Carte[totalCartes];
+		int i = 0;
+		//Obtient nb total des cartes
+		for(Configuration config: configurations) {
+			totalCartes += config.getNbExemplaires();
+			
+			//Ajout de toutes les carte pour chaque config
+			for(int j = 0; j < config.getNbExemplaires();j++) {
+				cartesRep[i++] = config.getCarte();
+			}
+		}
+		
+		return cartesRep;
+	}
+	//Classe interne
 	private static class Configuration{
 		private final int nbExemplaires;
 		private final Carte carte;
