@@ -2,8 +2,8 @@ package cartes;
 
 public enum Type {
 	FEU("Feu rouge", "Feu Vert", "Prioritaire"),
-	ESSENCE("Panne d'essence", "Essence", "Citerne d'essence"),
-	CREVAISON("Crevaison", "Rue de secours", "Increvable"),
+	ESSENCE("Panne d'essence", "Bidon d'Essence", "Citerne"),
+	CREVAISON("Crevaison", "Roue de secours", "Increvable"),
 	ACCIDENT("Accident", "Réparation", "As du volant");
 
 	private final String attaque;
