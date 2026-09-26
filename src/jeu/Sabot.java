@@ -7,6 +7,7 @@ import java.util.NoSuchElementException;
 import cartes.Carte;
 
 public class Sabot implements Iterable<Carte> {
+	
 	private Carte [] cartes;
 	private int nbCartes = 0;
 	
@@ -29,6 +30,8 @@ public class Sabot implements Iterable<Carte> {
 		}
 	}
 	
+	
+	//Méthodes classe Sabot
 	public boolean estVide() {
 		return nbCartes == 0;
 	}
@@ -42,6 +45,20 @@ public class Sabot implements Iterable<Carte> {
 			nbOperations++;
 		}
 	}
+	
+	public Carte piocher() {
+		//On pioche la premiere carte
+		if(!estVide()) {
+			//1er carte: Carte carte = cartes[0] ;
+			Iterator<Carte> it = iterator();
+			Carte carte = it.next();//1er carte
+			it.remove();
+			return carte;
+		} else {
+			throw new NoSuchElementException("On ne peut plus piocher de cartes");
+		}
+	}
+	//
 	
 	//Iterator: Classe interne Iterateur
 	public class Iterateur implements Iterator<Carte>{
