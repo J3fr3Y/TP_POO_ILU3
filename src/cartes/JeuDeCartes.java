@@ -74,6 +74,23 @@ public class JeuDeCartes {
 		
 		return cartesRep;
 	}
+	
+	public boolean checkCount() {
+		Carte [] cartes = donnerCartes();
+		for(Configuration configuration: configurations) {
+			int compteur = 0;
+			for(Carte carte: cartes) {
+				if(carte.equals(configuration.carte)) {
+					compteur++;
+				}
+			}
+			if(compteur != configuration.nbExemplaires) {
+				return false;
+			}
+		}
+		return true;
+	}
+	
 	//Classe interne privée et statique
 	private static class Configuration{
 		private final int nbExemplaires;
