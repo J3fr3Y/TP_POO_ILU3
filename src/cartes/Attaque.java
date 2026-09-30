@@ -4,11 +4,20 @@ public class Attaque extends Bataille {
 
 	public Attaque(Type type) {
 		super(type);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public String toString() {
 		return getType().getAttaque();
 	}
+	/*
+	@Override
+	public boolean equals(Object obj) {
+		if(obj instanceof Attaque attaque) {
+			//car pas un type primitif
+			return getType().equals(attaque.getType());
+		}
+		return false;
+	}
+	*/
 }
