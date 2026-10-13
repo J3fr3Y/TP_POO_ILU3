@@ -9,9 +9,8 @@ public class GestionCartes {
 	//methode extraire sur les liste
 	public static <T> T extrairev1(List<T>  liste) {
 		Random r = new Random();
-		int tailleListe = liste.size();
-		int randomIndex = r.nextInt(tailleListe);
-					
+		int randomIndex = r.nextInt(liste.size());
+		
 		return liste.remove(randomIndex);
 	}
 	
@@ -19,11 +18,11 @@ public class GestionCartes {
 	//methode extraire en exploitant ListIterator
 	public static <T> T extrairev2(List<T> liste) {
 		Random r = new Random();
-		int tailleListe = liste.size();
-		int randomIndex = r.nextInt(tailleListe);
+		int randomIndex = r.nextInt(liste.size());
 		
 		ListIterator<T> it = liste.listIterator();
 		T elem = it.next();
+		
 		while(it.nextIndex() <= randomIndex) {
 			elem = it.next();
 		}
