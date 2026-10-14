@@ -96,4 +96,27 @@ public class GestionCartes {
 		}
 		return nouvelleListe;
 	}
+	
+	public static <T> boolean verifierRassemblement(List<T> liste)
+	{
+		if(liste.isEmpty()) {
+			return true;
+		}
+		ListIterator<T> it1 = liste.listIterator();
+		T pred = it1.next();
+
+		while(it1.hasNext()) {
+			T courant = it1.next();
+			if(!pred.equals(courant)) {
+				ListIterator<T> it2 = liste.listIterator(it1.nextIndex());
+				while(it2.hasNext()) {
+					if(pred.equals(it2.next())) {
+						return false;
+					}
+				}
+			}
+			pred = courant;
+		}
+		return true;
+	}
 }
