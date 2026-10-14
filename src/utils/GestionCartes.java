@@ -64,4 +64,36 @@ public class GestionCartes {
 		return true;
 		
 	}
+	
+	public static <T> List<T> rassembler(List<T> liste)
+	{
+		//cree une nouvelle liste vide
+		List<T>	nouvelleListe = new ArrayList<>();
+		
+		while(!liste.isEmpty()) 
+		{
+			boolean ajoute = false;
+			T elem = liste.removeFirst();
+			ListIterator<T> it = nouvelleListe.listIterator();
+			
+			while(it.hasNext()  && !ajoute) 
+			{
+				//ajout apres meme elem
+				if(elem.equals(it.next()))
+				{
+					it.add(elem);
+					ajoute = true;
+				}
+			
+			}
+			
+			if(!ajoute) 
+			{
+				//ajoute a la fin
+				nouvelleListe.addLast(elem);
+			}
+			
+		}
+		return nouvelleListe;
+	}
 }
