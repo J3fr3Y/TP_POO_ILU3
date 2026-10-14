@@ -27,6 +27,8 @@ public class TestGestionCartes {
 		System.out.println("Liste rassemblé: " + liste);
 		System.out.println("Élements rassemblés sans erreur? " 
 				+ GestionCartes.verifierRassemblement(liste));
+		System.out.println("Quantités conservées après rassemblement ? "
+		        + GestionCartes.verifierMelange(listeInit, liste));
 		
 	}
 	public static void main(String[] args) {
