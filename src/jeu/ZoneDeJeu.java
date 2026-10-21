@@ -6,6 +6,7 @@ import java.util.List;
 
 import cartes.Bataille;
 import cartes.Borne;
+import cartes.FinLimite;
 import cartes.Limite;
 
 public class ZoneDeJeu {
@@ -13,4 +14,11 @@ public class ZoneDeJeu {
 	private List<Bataille> pileBataille = new ArrayList<>();
 	private List<Borne> bornes = new ArrayList<>();
 	
+	public int donnerLimitationVitesse() {
+		if(pileLimites.isEmpty() || pileLimites.getLast() instanceof FinLimite){
+			return 200;
+		}else {
+			return 50;
+		}
+	}
 }
