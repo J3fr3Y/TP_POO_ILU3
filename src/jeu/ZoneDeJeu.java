@@ -21,4 +21,14 @@ public class ZoneDeJeu {
 			return 50;
 		}
 	}
+	
+	public int donnerKmParcourus() {
+		int km = 0;
+		for(Borne borne : bornes) {
+			km += borne.getKm();
+		}
+		return km;
+	}
+	
+	
 }

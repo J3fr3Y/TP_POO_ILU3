@@ -43,5 +43,11 @@ public class Joueur {
 		return null;
 	}
 	
+	public int donnerKmParcourus() {
+		return zoneDeJeu.donnerKmParcourus();
+	}
+	
+	
+	
 	
 }
