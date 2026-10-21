@@ -32,4 +32,14 @@ public class Joueur {
 	public MainJoueur getMain() {
 		return main;
 	}
+	
+	public Carte prendreCarte(Sabot sabot) {
+		if(!sabot.estVide()) {
+			//prend la premiere carte
+			Carte carte = sabot.piocher();
+			donner(carte);
+			return carte;
+		}
+		return null;
+	}
 }
