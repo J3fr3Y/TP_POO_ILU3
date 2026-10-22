@@ -42,4 +42,11 @@ public class ZoneDeJeu {
 	}
 	
 	
+	public boolean peutAvancer() {
+		if(!pileBataille.isEmpty() && pileBataille.getLast().equals(Cartes.FEU_VERT)) {
+			return true;
+		}
+		return false;
+	}
+	
 }
