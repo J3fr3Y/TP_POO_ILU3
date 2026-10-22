@@ -9,6 +9,7 @@ import cartes.Borne;
 import cartes.Carte;
 import cartes.FinLimite;
 import cartes.Limite;
+import cartes.Parade;
 
 public class ZoneDeJeu {
 	private List<Limite> pileLimites = new ArrayList<>();
@@ -43,10 +44,25 @@ public class ZoneDeJeu {
 	
 	
 	public boolean peutAvancer() {
-		if(!pileBataille.isEmpty() && pileBataille.getLast().equals(Cartes.FEU_VERT)) {
+		return !pileBataille.isEmpty() && pileBataille.getLast().equals(Cartes.FEU_VERT);
+		
+	}
+	
+	public boolean estDepotFeuVertAutorise() {
+		if(pileBataille.isEmpty()) {
 			return true;
 		}
-		return false;
+		Bataille sommet = pileBataille.getLast();
+		return Cartes.FEU_ROUGE.equals(sommet) || (sommet instanceof Parade && !Cartes.FEU_VERT.equals(sommet));
 	}
+		
+	public boolean estDepotBorneAutorise(Borne borne) {
+		return peutAvancer()
+				&& 
+				borne.getKm() <= donnerLimitationVitesse() 
+				&&
+				donnerKmParcourus() + borne.getKm() <= 1000 ;
+	}
+	
 	
 }
