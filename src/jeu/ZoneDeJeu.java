@@ -6,6 +6,7 @@ import java.util.List;
 
 import cartes.Bataille;
 import cartes.Borne;
+import cartes.Carte;
 import cartes.FinLimite;
 import cartes.Limite;
 
@@ -28,6 +29,16 @@ public class ZoneDeJeu {
 			km += borne.getKm();
 		}
 		return km;
+	}
+	
+	public void deposer(Carte c) {
+		if(c instanceof Borne borne) {
+			bornes.add(borne);
+		}else if(c instanceof Limite limite) {
+			pileLimites.add(limite);
+		}else if(c instanceof Bataille bataille) {
+			pileBataille.add(bataille);
+		}
 	}
 	
 	
