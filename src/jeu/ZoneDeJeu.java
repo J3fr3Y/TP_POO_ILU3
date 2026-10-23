@@ -7,6 +7,7 @@ import java.util.List;
 import cartes.Bataille;
 import cartes.Borne;
 import cartes.Carte;
+import cartes.DebutLimite;
 import cartes.FinLimite;
 import cartes.Limite;
 import cartes.Parade;
@@ -44,7 +45,7 @@ public class ZoneDeJeu {
 	
 	
 	public boolean peutAvancer() {
-		return !pileBataille.isEmpty() && pileBataille.getLast().equals(Cartes.FEU_VERT);
+		return !pileBataille.isEmpty() && Cartes.FEU_VERT.equals(pileBataille.getLast());
 		
 	}
 	
@@ -63,6 +64,23 @@ public class ZoneDeJeu {
 				&&
 				donnerKmParcourus() + borne.getKm() <= 1000 ;
 	}
+	
+	public boolean estDepotLimiteAutorise(Limite limite) {
+		if(pileLimites.isEmpty()) {
+			return limite instanceof DebutLimite;
+		}
+		Limite sommet = pileLimites.getLast();
+		
+		if(limite instanceof DebutLimite && sommet instanceof FinLimite) {
+			return true;
+		}else if(limite instanceof FinLimite && sommet instanceof DebutLimite) {
+			return true;
+		}else {
+			return false;
+		}
+		
+	}
+	
 	
 	
 }
