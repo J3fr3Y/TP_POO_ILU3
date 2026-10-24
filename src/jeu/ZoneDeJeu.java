@@ -3,7 +3,7 @@ package jeu;
 import java.util.ArrayList;
 import java.util.List;
 
-
+import cartes.Attaque;
 import cartes.Bataille;
 import cartes.Borne;
 import cartes.Carte;
@@ -81,6 +81,27 @@ public class ZoneDeJeu {
 		
 	}
 	
-	
-	
+	public boolean estDepotBatailleAutorise(Bataille bataille) {
+		if (bataille instanceof Attaque) {
+			return peutAvancer();
+		} else if (bataille instanceof Parade) {
+			if (bataille.equals(Cartes.FEU_VERT)) {
+				return estDepotFeuVertAutorise();
+			}
+		}
+
+		if (!pileBataille.isEmpty()) {
+			Bataille sommet = pileBataille.getLast();
+			if (sommet instanceof Attaque) {
+				if (sommet.getType().equals(bataille.getType())) {
+					return true;
+				}
+			}
+		}
+		
+		return false;
+	}
+
+
+
 }
