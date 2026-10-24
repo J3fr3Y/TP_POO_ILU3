@@ -49,7 +49,7 @@ public class ZoneDeJeu {
 		
 	}
 	
-	public boolean estDepotFeuVertAutorise() {
+	private boolean estDepotFeuVertAutorise() {
 		if(pileBataille.isEmpty()) {
 			return true;
 		}
@@ -57,7 +57,7 @@ public class ZoneDeJeu {
 		return Cartes.FEU_ROUGE.equals(sommet) || (sommet instanceof Parade && !Cartes.FEU_VERT.equals(sommet));
 	}
 		
-	public boolean estDepotBorneAutorise(Borne borne) {
+	private boolean estDepotBorneAutorise(Borne borne) {
 		return peutAvancer()
 				&& 
 				borne.getKm() <= donnerLimitationVitesse() 
@@ -65,7 +65,7 @@ public class ZoneDeJeu {
 				donnerKmParcourus() + borne.getKm() <= 1000 ;
 	}
 	
-	public boolean estDepotLimiteAutorise(Limite limite) {
+	private boolean estDepotLimiteAutorise(Limite limite) {
 		if(pileLimites.isEmpty()) {
 			return limite instanceof DebutLimite;
 		}
@@ -81,7 +81,7 @@ public class ZoneDeJeu {
 		
 	}
 	
-	public boolean estDepotBatailleAutorise(Bataille bataille) {
+	private boolean estDepotBatailleAutorise(Bataille bataille) {
 		if (bataille instanceof Attaque) {
 			return peutAvancer();
 		} else if (bataille instanceof Parade) {
