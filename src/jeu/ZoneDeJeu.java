@@ -101,6 +101,19 @@ public class ZoneDeJeu {
 		
 		return false;
 	}
+	
+	
+	public boolean estDepotAutorise(Carte carte) {
+		if(carte instanceof Borne borne) {
+			return estDepotBorneAutorise(borne);
+		} else if(carte instanceof Limite limite) {
+			return estDepotLimiteAutorise(limite);
+		}else if(carte instanceof Bataille bataille) {
+			return estDepotBatailleAutorise(bataille);
+		}else {
+			return false;
+		}
+	}
 
 
 
